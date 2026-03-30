@@ -1,0 +1,21 @@
+version: "3"
+
+services:
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  chatbot:
+    build: .
+    container_name: chatbot
+    depends_on:
+      - ollama
+    volumes:
+      - .:/app
+
+volumes:
+  ollama_data:
